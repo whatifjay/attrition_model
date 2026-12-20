@@ -1,17 +1,21 @@
-"""Download the IBM HR Analytics Attrition dataset from Kaggle into data/raw/."""
+"""Download the Kaggle Playground Series S6E12 competition data into data/raw/.
+
+Requires Kaggle credentials (~/.kaggle/kaggle.json or KAGGLE_API_TOKEN) and
+having accepted the competition rules on kaggle.com.
+"""
 
 import shutil
 from pathlib import Path
 
 import kagglehub
 
-DATASET = "pavansubhasht/ibm-hr-analytics-attrition-dataset"
+COMPETITION = "playground-series-s6e12"
 RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 
 def main() -> None:
-    cache_path = Path(kagglehub.dataset_download(DATASET))
-    print("Path to dataset files:", cache_path)
+    cache_path = Path(kagglehub.competition_download(COMPETITION))
+    print("Path to competition files:", cache_path)
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     for f in cache_path.iterdir():

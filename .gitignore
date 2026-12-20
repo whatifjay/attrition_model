@@ -11,3 +11,6 @@ wheels/
 
 # macOS
 .DS_Store
+
+# Data (competition data is not redistributable; fetch with scripts/download_data.py)
+data/
